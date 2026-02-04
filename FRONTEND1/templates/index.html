@@ -1,0 +1,382 @@
+<!-- =========================
+File: templates/index.html (Base Layout)
+Drop into your Flask templates folder and keep your static paths as-is.
+========================= -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description" content="Protein Subcellular Localization – Deep Learning UI" />
+  <meta name="author" content="YMTS TECH" />
+  <title>{% block title %}Protein Subcellular Localization{% endblock %}</title>
+
+  <!-- favicon -->
+  <link rel="icon" type="image/png" href="/static/favicon.jpg" />
+
+  <!-- font icons (themify) -->
+  <link rel="stylesheet" href="/static/vendors/themify-icons/css/themify-icons.css" />
+
+  <!-- Bootstrap + Meyawo main styles (keep original) -->
+  <link rel="stylesheet" href="/static/css/meyawo.css" />
+  <!-- Update Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Update Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom styles: modernized palette, dark mode, glass UI, subtle motion -->
+  <style>
+    :root {
+      --brand: #0ea5e9;
+      /* sky-500 */
+      --brand-2: #14b8a6;
+      /* teal-500 */
+      --ink: #0f172a;
+      /* slate-900 */
+      --muted: #475569;
+      /* slate-600 */
+      --bg: #f8fafc;
+      /* slate-50 */
+      --surface: #ffffff;
+      /* white */
+      --ring: rgba(14, 165, 233, .35);
+      --shadow: 0 10px 30px rgba(2, 6, 23, .08);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1220;
+      --surface: #0f172a;
+      --ink: #e2e8f0;
+      --muted: #94a3b8;
+      --shadow: 0 10px 30px rgba(2, 6, 23, .55);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Navbar */
+    .custom-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, .75);
+      backdrop-filter: saturate(180%) blur(10px);
+      box-shadow: var(--shadow);
+      transition: background-color .25s ease, box-shadow .25s ease;
+      border-bottom: 1px solid rgba(2, 6, 23, .06);
+    }
+
+    html[data-theme="dark"] .custom-navbar {
+      background: rgba(15, 23, 42, .75);
+      border-bottom-color: rgba(255, 255, 255, .06);
+    }
+
+    .custom-navbar .logo {
+      font-weight: 700;
+      letter-spacing: .2px;
+      color: var(--ink);
+    }
+
+    .custom-navbar .nav .item {
+      margin-left: .25rem;
+    }
+
+    .custom-navbar .nav .item .link {
+      color: var(--muted);
+      border-radius: .6rem;
+      padding: .5rem .8rem;
+      font-weight: 600;
+      transition: color .2s ease, background-color .2s ease;
+    }
+
+    .custom-navbar .nav .item .link:hover,
+    .custom-navbar .nav .item .link.active {
+      color: var(--ink);
+      background: rgba(14, 165, 233, .12);
+    }
+
+    /* Hero */
+    .header {
+      position: relative;
+      min-height: 85vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: radial-gradient(1000px 400px at 10% 10%, rgba(20, 184, 166, .18), transparent 60%),
+        radial-gradient(800px 400px at 90% 20%, rgba(14, 165, 233, .18), transparent 60%),
+        linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+    }
+
+    .header::after {
+      /* soft vignette */
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(1200px 500px at 50% 120%, rgba(2, 6, 23, .25), transparent 60%);
+      pointer-events: none;
+    }
+
+    .header-content {
+      text-align: center;
+      padding: 2rem 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      gap: .5rem;
+      align-items: center;
+      padding: .35rem .7rem;
+      border-radius: 999px;
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .3px;
+      background: rgba(255, 255, 255, .24);
+      color: #fff;
+    }
+
+    .header-title {
+      font-size: clamp(2rem, 4vw + 1rem, 3.2rem);
+      line-height: 1.1;
+      font-weight: 800;
+      color: #fff;
+      margin: .6rem 0 1.1rem;
+      text-shadow: 0 4px 20px rgba(2, 6, 23, .2);
+    }
+
+    .header-subtitle {
+      color: rgba(255, 255, 255, .9);
+      font-size: clamp(1rem, .9vw + .6rem, 1.25rem);
+    }
+
+    /* Glass CTA card */
+    .cta-glass {
+      max-width: 880px;
+      margin: 1.4rem auto 0;
+      padding: 1rem;
+    }
+
+    .cta-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+      justify-content: center;
+      align-items: center;
+      background: rgba(255, 255, 255, .2);
+      border: 1px solid rgba(255, 255, 255, .35);
+      border-radius: 16px;
+      padding: .8rem;
+      box-shadow: 0 12px 50px rgba(2, 6, 23, .15);
+    }
+
+    html[data-theme="dark"] .cta-inner {
+      background: rgba(15, 23, 42, .35);
+      border-color: rgba(255, 255, 255, .12);
+    }
+
+    /* Buttons */
+    .btn {
+      border-radius: 999px;
+      padding: .85rem 1.25rem;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+
+    .btn-primary {
+      background: #0b7fd0;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(.95);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid rgba(255, 255, 255, .9);
+      color: #fff;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, .12);
+    }
+
+    /* Footer mini */
+    .mini-footer {
+      padding: 1.2rem 0;
+      border-top: 1px solid rgba(2, 6, 23, .06);
+      color: var(--muted);
+    }
+
+    html[data-theme="dark"] .mini-footer {
+      border-top-color: rgba(255, 255, 255, .06);
+    }
+
+    /* Toast (replacing alert()) */
+    .toast-wrap {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 1080;
+    }
+
+    /* Reduce motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+  {% block extra_head %}{% endblock %}
+</head>
+
+<body data-spy="scroll" data-target=".navbar" data-offset="40" id="home">
+  <!-- Page Navbar -->
+  <nav class="custom-navbar" data-spy="affix" data-offset-top="20" aria-label="Primary">
+    <div class="container d-flex align-items-center justify-content-between py-2">
+      <a class="logo d-flex align-items-center" href="{{ url_for('index') }}" aria-label="Go to homepage">
+        <span class="ti-bolt pr-2" aria-hidden="true"></span>
+        <span>CNNs & MobileNet</span>
+      </a>
+
+      <ul class="nav d-none d-md-flex align-items-center">
+        {% block navbar %}
+        <li class="item"><a class="link active" href="{{ url_for('index') }}">Home</a></li>
+        <li class="item"><a class="link" href="{{ url_for('register') }}">Register</a></li>
+        <li class="item"><a class="link" href="{{ url_for('login') }}">Log In</a></li>
+        {% endblock %}
+      </ul>
+
+      <div class="d-flex align-items-center">
+        <button id="theme-toggle" class="btn btn-sm btn-outline-light mr-2" type="button" aria-label="Toggle dark mode">
+          <span class="ti-shine" aria-hidden="true"></span>
+        </button>
+        <a href="javascript:void(0)" id="nav-toggle" class="hamburger hamburger--elastic d-md-none"
+          aria-label="Open navigation" aria-expanded="false">
+          <div class="hamburger-box">
+            <div class="hamburger-inner"></div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="container d-md-none pb-3" style="display:none;">
+      <ul class="nav flex-column pt-2">
+        {% block navbar_mobile %}
+        <li class="item mb-1"><a class="link d-block p-2" href="{{ url_for('index') }}">Home</a></li>
+        <li class="item mb-1"><a class="link d-block p-2" href="{{ url_for('register') }}">Register</a></li>
+        <li class="item"><a class="link d-block p-2" href="{{ url_for('login') }}">Log In</a></li>
+        {% endblock %}
+      </ul>
+    </div>
+  </nav>
+  <!-- End Navbar -->
+
+  <!-- Page Header / Hero -->
+  <header id="home" class="header">
+    {% block content %}
+    <div class="header-content container">
+      <span class="badge"><i class="ti-control-record" aria-hidden="true"></i> Deep Learning • Explainable AI •
+        MobileNet</span>
+      <h1 class="header-title">PROTEIN SUBCELLULAR LOCALIZATION</h1>
+      <p class="header-subtitle">Classify microscopy images into precise subcellular compartments with state‑of‑the‑art
+        CNN pipelines.</p>
+
+      <div class="cta-glass">
+        <div class="cta-inner">
+          <a href="{{ url_for('register') }}" class="btn btn-primary">Create Account</a>
+          <a href="{{ url_for('login') }}" class="btn btn-outline">Log In</a>
+        </div>
+      </div>
+    </div>
+    {% endblock %}
+  </header>
+
+  <!-- Optional mini footer -->
+  <!-- <footer class="mini-footer">
+    <div class="container d-flex justify-content-between align-items-center">
+      <small>© {{ 2025 }} Protein Subcellular Localization</small>
+      <small>Built with Flask · CNNs · MobileNet</small>
+    </div>
+  </footer> -->
+
+  <!-- Toast container (replaces alert(message)) -->
+  <div class="toast-wrap">
+    <div id="app-toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true" data-delay="4000">
+      <div class="toast-header">
+        <strong class="mr-auto"><span class="ti-info-alt mr-2" aria-hidden="true"></span>Notice</strong>
+        <small>Now</small>
+        <button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="toast-body" id="toast-body">—</div>
+    </div>
+  </div>
+
+  <!-- Core libs -->
+  <script src="/static/vendors/jquery/jquery-3.4.1.js"></script>
+  <script src="/static/vendors/bootstrap/bootstrap.bundle.js"></script>
+  <script src="/static/vendors/bootstrap/bootstrap.affix.js"></script>
+  <script src="/static/js/meyawo.js"></script>
+  <script src="/static/js/meyawo.js"></script>
+<script src="/static/vendors/jquery/jquery-3.4.1.js"></script>
+  <!-- UX Enhancements: active link, mobile menu, dark mode, toast hookup -->
+  <script>
+    (function () {
+      // Active link based on current path
+      var path = window.location.pathname;
+      document.querySelectorAll('.custom-navbar .link').forEach(function (a) {
+        if (a.getAttribute('href') === path) { a.classList.add('active'); }
+      });
+
+      // Mobile menu toggle
+      var navToggle = document.getElementById('nav-toggle');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (navToggle && mobileMenu) {
+        navToggle.addEventListener('click', function () {
+          var open = mobileMenu.style.display === 'block';
+          mobileMenu.style.display = open ? 'none' : 'block';
+          navToggle.setAttribute('aria-expanded', (!open).toString());
+        });
+      }
+
+      // Theme toggle (persist to localStorage)
+      var THEME_KEY = 'psl-theme';
+      var themeToggle = document.getElementById('theme-toggle');
+      var applyTheme = function (mode) { document.documentElement.setAttribute('data-theme', mode); };
+      var saved = localStorage.getItem(THEME_KEY) || 'light';
+      applyTheme(saved);
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-theme') || 'light';
+          var next = current === 'light' ? 'dark' : 'light';
+          applyTheme(next); localStorage.setItem(THEME_KEY, next);
+        });
+      }
+
+      // Toast message (server-provided)
+      {% if message %}
+      $('#toast-body').text(`{{ message }}`);
+      $('#app-toast').toast('show');
+      {% endif %}
+    })();
+  </script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+
+</html>
+
+
+<!-- =========================
+File: templates/home.html (Example Child Page)
+Extends the base and injects a compact hero variant.
+========================= -->

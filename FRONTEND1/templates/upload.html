@@ -1,0 +1,390 @@
+{% extends 'home.html' %}
+
+{% block content %}
+<section class="section" id="upload-section">
+  <div class="container text-center"
+    style="max-width: 750px; background-color: var(--surface); padding: 40px; border-radius: 10px; box-shadow: var(--shadow); max-height: 90vh; overflow-y: auto; margin-top: 100px;">
+    <h4 class="section-title mb-4" style="font-size: 1.8rem; font-weight: 600; color: var(--ink);">Protein Image
+      Classification</h4>
+
+    <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data" class="text-left">
+      <div class="form-group">
+        <label for="file"><strong>Upload a PNG Image:</strong></label>
+        <input type="file" name="file" class="form-control-file" accept=".png" id="file" required
+          style="border-radius: 8px; padding: 12px;">
+      </div>
+      <button type="submit" class="btn btn-primary btn-block mt-3"
+        style="border-radius: 25px; padding: 12px; transition: background-color 0.3s ease, transform 0.2s ease;"
+        onmouseover="this.style.backgroundColor='#0056b3'; this.style.transform='translateY(-2px)';"
+        onmouseout="this.style.backgroundColor='#007bff'; this.style.transform='none';">
+        Predict
+      </button>
+    </form>
+
+    <hr class="my-4">
+
+    {% if prediction_details %}
+    <div class="result mt-4">
+      <h5 class="mb-3" style="color: var(--ink);">Predicted Class Details:</h5>
+      {% for item in prediction_details %}
+      <div class="card mb-3"
+        style="border: 1px solid #eee; border-radius: 10px; padding: 15px; background-color: #f8f9fa;">
+        <h5 style="font-weight: 600; color: var(--brand);">🧬 {{ item.label }}</h5>
+        <p style="margin-bottom: 5px;"><strong>📍 Location:</strong> {{ item.location }}</p>
+        <p style="margin-bottom: 5px;"><strong>🧠 Function:</strong> {{ item.function }}</p>
+        <p style="margin-bottom: 5px;"><strong>📖 Description:</strong> {{ item.description }}</p>
+        <a href="{{ item.link }}" target="_blank" style="color: var(--brand);">🔗 Learn more</a>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if uploaded_image %}
+    <div class="mt-4">
+      <h6>Uploaded Image Preview:</h6>
+      <div style="max-height: 350px; overflow-y: auto; border: 1px solid #ccc; padding: 10px; border-radius: 10px;">
+        <img src="{{ url_for('static', filename='uploads/' + uploaded_image) }}" class="img-fluid mb-2"
+          style="max-height: 300px; border-radius: 8px;">
+      </div>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="alert alert-danger mt-3" role="alert">
+      <strong>Error:</strong> {{ error }}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Chatbot Container -->
+<div class="chatbot-container">
+  <button class="chatbot-toggle" aria-expanded="false" aria-label="Open chatbot">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+  </button>
+
+  <div class="chatbot-window">
+    <div class="chatbot-header">
+      <h5>Gemini Assistant</h5>
+      <button class="chatbot-close" aria-label="Close chatbot">&times;</button>
+    </div>
+    <div class="chatbot-messages">
+      <div class="chatbot-message bot-message">
+        Hello! I'm your AI assistant. How can I help you today?
+      </div>
+    </div>
+    <div class="chatbot-input">
+      <input type="text" placeholder="Type your message..." aria-label="Chat input">
+      <button class="chatbot-send">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  #upload-section {
+    padding: 20px 0;
+  }
+
+  .container {
+    margin: 20px auto;
+  }
+
+  .chatbot-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1100;
+  }
+
+  .chatbot-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--brand);
+    color: white;
+    border: none;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .chatbot-toggle:hover {
+    background-color: var(--brand-2);
+    transform: scale(1.05);
+  }
+
+  .chatbot-toggle svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .chatbot-window {
+    width: 350px;
+    height: 0;
+    overflow: hidden;
+    background-color: var(--surface);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(20px);
+    position: absolute;
+    bottom: 70px;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .chatbot-window.active {
+    height: 500px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .chatbot-header {
+    padding: 15px;
+    background-color: var(--brand);
+    color: white;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .chatbot-header h5 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  .chatbot-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+  }
+
+  .chatbot-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background-color: #f9f9f9;
+    display: flex;
+    flex-direction: column;
+  }
+
+  html[data-theme="dark"] .chatbot-messages {
+    background-color: #1e293b;
+  }
+
+  .chatbot-message {
+    margin-bottom: 10px;
+    padding: 10px 15px;
+    border-radius: 18px;
+    max-width: 80%;
+    word-wrap: break-word;
+  }
+
+  .bot-message {
+    background-color: #e9e9e9;
+    color: var(--ink);
+    align-self: flex-start;
+    border-bottom-left-radius: 5px;
+  }
+
+  html[data-theme="dark"] .bot-message {
+    background-color: #475569;
+  }
+
+  .user-message {
+    background-color: var(--brand);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 5px;
+    margin-left: auto;
+  }
+
+  .chatbot-input {
+    display: flex;
+    padding: 10px;
+    background-color: var(--surface);
+    border-top: 1px solid #eee;
+    border-radius: 0 0 10px 10px;
+  }
+
+  html[data-theme="dark"] .chatbot-input {
+    border-top-color: #475569;
+  }
+
+  .chatbot-input input {
+    flex: 1;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    outline: none;
+    background-color: var(--surface);
+    color: var(--ink);
+  }
+
+  html[data-theme="dark"] .chatbot-input input {
+    border-color: #475569;
+  }
+
+  .chatbot-input input:focus {
+    border-color: var(--brand);
+  }
+
+  .chatbot-send {
+    background-color: var(--brand);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    margin-left: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .chatbot-send:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+  }
+
+  .chatbot-send svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chatbot-window {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const toggleButton = document.querySelector('.chatbot-toggle');
+    const closeButton = document.querySelector('.chatbot-close');
+    const chatWindow = document.querySelector('.chatbot-window');
+    const sendButton = document.querySelector('.chatbot-send');
+    const inputField = document.querySelector('.chatbot-input input');
+    const messagesContainer = document.querySelector('.chatbot-messages');
+
+    // Check if all elements exist
+    if (!toggleButton || !closeButton || !chatWindow || !sendButton || !inputField || !messagesContainer) {
+      console.error('One or more chatbot elements not found');
+      return;
+    }
+
+    // Toggle chatbot window
+    toggleButton.addEventListener('click', function () {
+      const isActive = chatWindow.classList.toggle('active');
+      toggleButton.setAttribute('aria-expanded', isActive);
+      
+      if (isActive) {
+        setTimeout(() => inputField.focus(), 300);
+      }
+    });
+
+    // Close chatbot window
+    closeButton.addEventListener('click', function () {
+      chatWindow.classList.remove('active');
+      toggleButton.setAttribute('aria-expanded', 'false');
+    });
+
+    // Function to add a message to the chat
+    function addMessage(text, isUser) {
+      const messageDiv = document.createElement('div');
+      messageDiv.classList.add('chatbot-message');
+      messageDiv.classList.add(isUser ? 'user-message' : 'bot-message');
+      messageDiv.textContent = text;
+      messagesContainer.appendChild(messageDiv);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    // Function to handle sending messages
+    function sendMessage() {
+      const message = inputField.value.trim();
+      if (message) {
+        addMessage(message, true);  // User's message
+        inputField.value = '';
+
+        // Show typing indicator
+        const typingIndicator = document.createElement('div');
+        typingIndicator.classList.add('chatbot-message', 'bot-message');
+        typingIndicator.textContent = 'Typing...';
+        typingIndicator.id = 'typing-indicator';
+        messagesContainer.appendChild(typingIndicator);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+        // Fetch response from server
+        fetch('/chat', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ message: message }),
+        })
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('Network response was not ok');
+          }
+          return response.json();
+        })
+        .then(data => {
+          // Remove typing indicator
+          const indicator = document.getElementById('typing-indicator');
+          if (indicator) {
+            indicator.remove();
+          }
+          
+          if (data.response) {
+            addMessage(data.response, false);  // Bot's response
+          } else {
+            addMessage('Sorry, I encountered an error processing your request.', false);
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          
+          // Remove typing indicator
+          const indicator = document.getElementById('typing-indicator');
+          if (indicator) {
+            indicator.remove();
+          }
+          
+          addMessage('Sorry, I\'m having trouble connecting right now. Please try again later.', false);
+        });
+      }
+    }
+
+    // Send message on button click
+    sendButton.addEventListener('click', sendMessage);
+
+    // Allow Enter key to send message
+    inputField.addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') {
+        sendMessage();
+      }
+    });
+  });
+</script>
+{% endblock %}

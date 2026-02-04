@@ -1,0 +1,34 @@
+{% extends 'index.html' %}
+
+{% block navbar %}
+    <li class="item">
+        <a class="link" href="{{url_for('index')}}">Home</a>
+    </li>
+    <li class="item">
+        <a class="link" href="{{url_for('register')}}">Register</a>
+    </li>
+    <li class="item">
+        <a class="link active" href="{{url_for('login')}}">LogIn</a>
+    </li>
+{% endblock %}
+
+{% block content %}
+    <section class="section" id="contact">
+        <div class="container" style="background-color: white; max-width: 900px; padding: 40px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+            <h6 class="section-title mb-5" style="font-size: 1.8rem; color: #333; font-weight: 600;">LogIn</h6>
+            <form action="{{url_for('login')}}" method="post" class="contact-form col-md-10 col-lg-8 m-auto">
+                <div class="form-row">
+                    <div class="form-group col-12">
+                        <input type="email" class="form-control" name="email" placeholder="Email ID" required style="padding: 12px; border-radius: 8px; border: 1px solid #ccc; transition: border-color 0.3s ease, box-shadow 0.3s ease;" onfocus="this.style.borderColor='#007bff'; this.style.boxShadow='0 0 5px rgba(0,123,255,0.3)';" onblur="this.style.borderColor='#ccc'; this.style.boxShadow='none';">                 
+                    </div>
+                    <div class="form-group col-12">
+                        <input type="password" class="form-control" name="password" placeholder="Password" required style="padding: 12px; border-radius: 8px; border: 1px solid #ccc; transition: border-color 0.3s ease, box-shadow 0.3s ease;" onfocus="this.style.borderColor='#007bff'; this.style.boxShadow='0 0 5px rgba(0,123,255,0.3)';" onblur="this.style.borderColor='#ccc'; this.style.boxShadow='none';">                 
+                    </div>
+                    <div class="form-group col-sm-12 mt-3">
+                        <input type="submit" value="Submit" class="btn btn-primary rounded" style="width: 100%; max-width: 550px; padding: 12px; background-color: #007bff; border: none; color: white; border-radius: 25px; transition: background-color 0.3s ease, transform 0.2s ease;" onmouseover="this.style.backgroundColor='#0056b3'; this.style.transform='translateY(-2px)';" onmouseout="this.style.backgroundColor='#007bff'; this.style.transform='none';"> 
+                    </div>
+                </div>  
+            </form>
+        </div>
+    </section>
+{% endblock %}

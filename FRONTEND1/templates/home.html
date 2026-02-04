@@ -1,0 +1,31 @@
+{% extends 'index.html' %}
+
+{% block title %}Home • Protein Subcellular Localization{% endblock %}
+
+{% block navbar %}
+  <li class="item"><a class="link active" href="{{ url_for('home') }}">Home</a></li>
+  <li class="item"><a class="link" href="{{ url_for('about') }}">About</a></li>
+  <li class="item"><a class="link" href="{{ url_for('upload') }}">Upload</a></li>
+  <li class="item"><a class="link" href="{{ url_for('index') }}">Logout</a></li>
+{% endblock %}
+
+{% block navbar_mobile %}
+  <li class="item mb-1"><a class="link d-block p-2" href="{{ url_for('home') }}">Home</a></li>
+  <li class="item mb-1"><a class="link d-block p-2" href="{{ url_for('about') }}">About</a></li>
+  <li class="item mb-1"><a class="link d-block p-2" href="{{ url_for('upload') }}">Upload</a></li>
+  <li class="item"><a class="link d-block p-2" href="{{ url_for('index') }}">Logout</a></li>
+{% endblock %}
+
+{% block content %}
+  <div class="header-content container">
+    <span class="badge"><i class="ti-layers" aria-hidden="true"></i> Protein Subcellular Image Classification</span>
+    <h1 class="header-title">PROTEIN SUBCELLULAR IMAGE CLASSIFICATION</h1>
+    <p class="header-subtitle">Upload high‑content screening images and get fast, explainable predictions for subcellular localization.</p>
+    <div class="cta-glass">
+      <div class="cta-inner">
+        <a href="{{ url_for('upload') }}" class="btn btn-primary">Start Classifying</a>
+        <a href="{{ url_for('about') }}" class="btn btn-outline">Learn More</a>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,48 @@
+# ===== Secrets =====
+.env
+
+# ===== ML Models =====
+*.pth
+
+# ===== Images & Media =====
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.webp
+
+# ===== Fonts =====
+*.eot
+*.ttf
+*.woff
+*.woff2
+
+# ===== Vendor / Generated =====
+static/vendors/
+static/img/
+static/imgs/
+static/images/
+uploads/
+# Ignore frontend vendor libraries (SCSS + JS)
+FRONTEND1/static/vendors/
+FRONTEND1/static/scss/vendors/
+
+
+# ===== Source maps =====
+*.map
+
+# ===== Data files =====
+*.csv
+*.zip
+
+# ===== OS junk =====
+Thumbs.db
+.DS_Store
+
+# ===== Python =====
+__pycache__/
+*.pyc
+
+# ===== Jupyter =====
+.ipynb_checkpoints/
